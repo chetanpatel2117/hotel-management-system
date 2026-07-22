@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login | Luxury Hotel Management</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      height: 100vh;
+      background: #f5f7fa;
+    }
+
+    .left-panel {
+      width: 45%;
+      background: linear-gradient(to bottom right, #002a57, #014b8a);
+      color: white;
+      padding: 60px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .left-panel h1 {
+      font-size: 32px;
+      color: gold;
+      margin-bottom: 20px;
+    }
+
+    .left-panel p {
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    .left-panel ul {
+      list-style: none;
+    }
+
+    .left-panel ul li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+
+    .left-panel ul li::before {
+      content: "✔️";
+      margin-right: 10px;
+      color: gold;
+    }
+
+    .right-panel {
+      width: 55%;
+      padding: 80px 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .right-panel h2 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .right-panel p {
+      margin-bottom: 30px;
+      color: gray;
+    }
+
+    .roles {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .roles button {
+      padding: 8px 14px;
+      border: 1px solid #ccc;
+      border-radius: 20px;
+      background: white;
+      cursor: pointer;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .roles .active {
+      background: #004a94;
+      color: white;
+      border: none;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 12px;
+      background: #005dbf;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-btn:hover {
+      background: #004a94;
+    }
+
+    .login-btn::before {
+      content: "🔐";
+      margin-right: 8px;
+    }
+
+    .footer {
+      margin-top: 40px;
+      text-align: center;
+      color: #888;
+      font-size: 14px;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="left-panel">
+    <h1>Luxury Hotel Management</h1>
+    <p>Professional Management System</p>
+    <ul>
+      <li>Complete Reservation Management</li>
+      <li>Guest Profile & History Tracking</li>
+      <li>Housekeeping & Maintenance Coordination</li>
+      <li>Financial Reporting & Analytics</li>
+      <li>Staff Management & Scheduling</li>
+    </ul>
+  </div>
+
+  <div class="right-panel">
+    <h2>Welcome Back</h2>
+    <p>Sign in to access your dashboard</p>
+    
+    <div class="roles">
+      <button>Administrator</button>
+      <button class="active">Account Branch</button>
+      <button>Staff</button>
+      <button>Guest</button>
+    </div>
+
+    <div class="input-group">
+      <input type="text" placeholder="account" />
+    </div>
+    <div class="input-group">
+      <input type="password" placeholder="•••••" />
+    </div>
+
+    <button class="login-btn">Secure Login</button>
+
+    <div class="footer">
+      © 2025 Luxury Hotel Management. All rights reserved.<br />
+      Enterprise Hotel Management Solution
+    </div>
+  </div>
+</body>
+</html>
