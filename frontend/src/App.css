@@ -1,0 +1,46 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #f3f4f6;
+  background: linear-gradient(135deg, #0f172a 0%, #111827 100%);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: #020617; }
+#root { min-height: 100vh; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; }
+
+.app-shell { min-height: 100vh; background: linear-gradient(135deg, #0f172a 0%, #111827 100%); color: #f8fafc; display: flex; }
+.sidebar { width: 260px; background: rgba(15, 23, 42, 0.95); padding: 24px 18px; display: flex; flex-direction: column; gap: 16px; border-right: 1px solid rgba(255,255,255,0.08); }
+.sidebar h2 { margin: 0 0 8px; font-size: 1.2rem; }
+.sidebar .brand { font-size: 1.3rem; font-weight: 700; color: #f59e0b; margin-bottom: 8px; }
+.nav-list { display: flex; flex-direction: column; gap: 8px; }
+.nav-item { padding: 10px 12px; border-radius: 10px; cursor: pointer; background: transparent; color: #e2e8f0; border: 1px solid transparent; }
+.nav-item.active, .nav-item:hover { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.3); }
+.main { flex: 1; padding: 24px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.card { background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+.card h3 { margin: 0 0 8px; font-size: 1rem; color: #cbd5e1; }
+.card .value { font-size: 1.7rem; font-weight: 700; color: #f8fafc; }
+.table { width: 100%; border-collapse: collapse; overflow: hidden; border-radius: 12px; }
+.table th, .table td { padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.08); text-align: left; }
+.table th { color: #f59e0b; background: rgba(245,158,11,0.08); }
+.form-grid { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(180px, 1fr)); }
+label { display: flex; flex-direction: column; gap: 6px; font-size: 0.95rem; color: #cbd5e1; }
+input, select, textarea { padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(15, 23, 42, 0.8); color: #f8fafc; }
+button { background: #f59e0b; color: #111827; border: none; padding: 10px 14px; border-radius: 10px; font-weight: 600; cursor: pointer; }
+button.secondary { background: #334155; color: #f8fafc; }
+.auth-card { max-width: 420px; margin: 100px auto; padding: 24px; background: rgba(15, 23, 42, 0.9); border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+.auth-card h2 { margin-top: 0; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; }
+.muted { color: #94a3b8; }
+.flex { display: flex; }
+@media (max-width: 900px) { .sidebar { width: 100%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); } .app-shell { flex-direction: column; } }
