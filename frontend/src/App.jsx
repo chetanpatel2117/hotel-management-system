@@ -1,10 +1,71 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 
-const navItems = ['Dashboard', 'Rooms', 'Bookings', 'Reports']
+const sidebarGroups = [
+  {
+    title: 'FRONT DESK',
+    items: ['Overview', 'Reservations', 'Walk-in Booking', 'Guest Check-In', 'Guest Check-Out', 'Room Transfer', 'Extend Stay', 'Cancel Booking', 'Booking History']
+  },
+  {
+    title: 'ROOM MANAGEMENT',
+    items: ['All Rooms', 'Add Room', 'Floors', 'Room Types', 'Room Categories', 'Amenities', 'Room Gallery', 'Room Status', 'Seasonal Pricing']
+  },
+  {
+    title: 'GUEST MANAGEMENT',
+    items: ['Guests', 'Add Guest', 'Guest Documents', 'VIP Guests', 'Loyalty Program', 'Stay History', 'Blacklisted Guests']
+  },
+  {
+    title: 'HOUSEKEEPING',
+    items: ['Cleaning Schedule', 'Daily Tasks', 'Staff Assignment', 'Linen Management', 'Laundry', 'Cleaning Supplies']
+  },
+  {
+    title: 'RESTAURANT',
+    items: ['Menu', 'Orders', 'Room Service', 'Kitchen Dashboard', 'Bar', 'Bakery']
+  },
+  {
+    title: 'SERVICES',
+    items: ['Taxi Booking', 'Swimming Pool', 'Spa', 'Gym', 'Parking', 'Event Hall', 'Airport Pickup']
+  },
+  {
+    title: 'PAYMENTS',
+    items: ['Billing', 'Payments', 'Invoice', 'Refunds', 'Coupons', 'Taxes']
+  },
+  {
+    title: 'INVENTORY',
+    items: ['Stock', 'Purchase Orders', 'Suppliers', 'Low Stock', 'Stock Out', 'Stock In']
+  },
+  {
+    title: 'EMPLOYEE',
+    items: ['Employees', 'Attendance', 'Shift Management', 'Payroll', 'Training', 'Performance']
+  },
+  {
+    title: 'MAINTENANCE',
+    items: ['Repair Requests', 'Electrical', 'Plumbing', 'AC Service', 'TV Repair', 'Internet']
+  },
+  {
+    title: 'REPORTS',
+    items: ['Dashboard Report', 'Revenue Report', 'Booking Report', 'Guest Report', 'Occupancy Report', 'Payment Report', 'Inventory Report', 'Staff Report', 'Feedback Report']
+  },
+  {
+    title: 'CRM',
+    items: ['Email Campaign', 'SMS', 'WhatsApp', 'Promotions', 'Reviews']
+  },
+  {
+    title: 'ANALYTICS',
+    items: ['Revenue Analytics', 'Occupancy Analytics', 'Guest Analytics', 'Sales Analytics', 'Cancellation Analysis']
+  },
+  {
+    title: 'SETTINGS',
+    items: ['Hotel Profile', 'User Management', 'Roles & Permissions', 'Language', 'Currency', 'Payment Gateway', 'Invoice Template', 'Notifications', 'Backup', 'Audit Logs']
+  },
+  {
+    title: 'ACCOUNT',
+    items: ['My Profile', 'Change Password', 'Logout']
+  }
+]
 
 function App() {
-  const [activeView, setActiveView] = useState('Dashboard')
+  const [activeView, setActiveView] = useState('Overview')
   const [rooms, setRooms] = useState([])
   const [bookings, setBookings] = useState([])
   const [isLoggedIn, setIsLoggedIn] = useState(false)
@@ -50,7 +111,7 @@ function App() {
 
       localStorage.setItem('token', data.token)
       setIsLoggedIn(true)
-      setActiveView('Dashboard')
+      setActiveView('Overview')
     } catch (error) {
       alert(error.message)
     }
@@ -59,18 +120,66 @@ function App() {
   const renderDashboard = () => (
     <div>
       <div className="topbar">
-        <div>
-          <h1>HotelHub Dashboard</h1>
-          <p className="muted">Central control for rooms, bookings, and operations.</p>
+        <div className="hero-panel">
+          <div>
+            <div className="hero-badge">Live operations • 24/7 hospitality control</div>
+            <h1>HotelHub Dashboard</h1>
+            <p className="muted">Professional operations hub for rooms, guests, bookings, and services.</p>
+            <div className="chip-row">
+              <span className="metric-pill">Occupancy 72%</span>
+              <span className="metric-pill">Check-ins 5 today</span>
+              <span className="metric-pill">Revenue +12% vs last week</span>
+            </div>
+          </div>
+          <div className="hero-actions">
+            <button onClick={() => setActiveView('All Rooms')}>Manage Rooms</button>
+            <button className="secondary" onClick={() => setActiveView('All Bookings')}>View Bookings</button>
+            <button className="secondary" onClick={() => { localStorage.removeItem('token'); setIsLoggedIn(false) }}>Logout</button>
+          </div>
         </div>
-        <button onClick={() => { localStorage.removeItem('token'); setIsLoggedIn(false) }}>Logout</button>
       </div>
 
       <div className="grid">
-        <div className="card"><h3>Total Rooms</h3><div className="value">{rooms.length}</div></div>
+        <div className="card"><h3>Occupancy Rate</h3><div className="value">{rooms.length ? Math.round((rooms.filter((room) => room.status === 'Occupied').length / rooms.length) * 100) : 0}%</div></div>
+        <div className="card"><h3>Revenue Today</h3><div className="value">$4,280</div></div>
+        <div className="card"><h3>Revenue This Week</h3><div className="value">$18,450</div></div>
+        <div className="card"><h3>Revenue This Month</h3><div className="value">$32,600</div></div>
+        <div className="card"><h3>ADR</h3><div className="value">$145</div></div>
+        <div className="card"><h3>RevPAR</h3><div className="value">$98</div></div>
         <div className="card"><h3>Available Rooms</h3><div className="value">{rooms.filter((room) => room.status === 'Available').length}</div></div>
-        <div className="card"><h3>Bookings</h3><div className="value">{bookings.length}</div></div>
-        <div className="card"><h3>Occupancy</h3><div className="value">{rooms.length ? Math.round((rooms.filter((room) => room.status === 'Occupied').length / rooms.length) * 100) : 0}%</div></div>
+        <div className="card"><h3>Dirty Rooms</h3><div className="value">2</div></div>
+        <div className="card"><h3>Cleaning in Progress</h3><div className="value">3</div></div>
+        <div className="card"><h3>Upcoming Check-ins</h3><div className="value">5</div></div>
+        <div className="card"><h3>Upcoming Check-outs</h3><div className="value">4</div></div>
+        <div className="card"><h3>Pending Payments</h3><div className="value">6</div></div>
+        <div className="card"><h3>Staff on Duty</h3><div className="value">11</div></div>
+        <div className="card"><h3>Low Inventory Alerts</h3><div className="value">3</div></div>
+      </div>
+
+      <div className="section-grid">
+        <div className="card">
+          <h3>Quick Actions</h3>
+          <div className="chip-row">
+            <span className="chip">+ Add Room</span>
+            <span className="chip">+ New Booking</span>
+            <span className="chip">Check-In Guest</span>
+            <span className="chip">Check-Out Guest</span>
+            <span className="chip">Generate Invoice</span>
+            <span className="chip">Add Employee</span>
+            <span className="chip">Create Report</span>
+            <span className="chip">Open Calendar</span>
+          </div>
+        </div>
+        <div className="card">
+          <h3>Notifications</h3>
+          <ul className="list">
+            <li>New booking received for Deluxe Suite</li>
+            <li>Guest check-in due today at 3:00 PM</li>
+            <li>Payment pending for reservation #1042</li>
+            <li>Room maintenance request submitted</li>
+            <li>Low inventory alert for toiletries</li>
+          </ul>
+        </div>
       </div>
 
       <div className="card" style={{ marginTop: 16 }}>
@@ -141,7 +250,7 @@ function App() {
           <h1>Booking Management</h1>
           <p className="muted">Manage guest reservations and lifecycle status.</p>
         </div>
-        <button onClick={() => setActiveView('Dashboard')}>Back</button>
+        <button onClick={() => setActiveView('Overview')}>Back</button>
       </div>
       <div className="card">
         <table className="table">
@@ -175,7 +284,7 @@ function App() {
           <h1>Reports</h1>
           <p className="muted">Daily insights for revenue, occupancy, and bookings.</p>
         </div>
-        <button onClick={() => setActiveView('Dashboard')}>Back</button>
+        <button onClick={() => setActiveView('Overview')}>Back</button>
       </div>
       <div className="grid">
         <div className="card"><h3>Revenue</h3><div className="value">$24,500</div></div>
@@ -232,22 +341,27 @@ function App() {
   return (
     <div className="app-shell">
       <aside className="sidebar">
-        <div className="brand">HotelHub</div>
-        <h2>Hotel Manager</h2>
+        <div className="brand">🏨 HotelHub</div>
+        <h2>Hotel Management System</h2>
         <p className="muted">Operations Portal</p>
         <div className="nav-list">
-          {navItems.map((item) => (
-            <div key={item} className={`nav-item ${activeView === item ? 'active' : ''}`} onClick={() => setActiveView(item)}>
-              {item}
+          {sidebarGroups.map((group) => (
+            <div key={group.title} className="nav-group">
+              <div className="group-title">{group.title}</div>
+              {group.items.map((item) => (
+                <div key={item} className={`nav-item ${activeView === item ? 'active' : ''}`} onClick={() => setActiveView(item)}>
+                  {item}
+                </div>
+              ))}
             </div>
           ))}
         </div>
       </aside>
       <main className="main">
-        {activeView === 'Dashboard' && renderDashboard()}
-        {activeView === 'Rooms' && renderRooms()}
-        {activeView === 'Bookings' && renderBookings()}
-        {activeView === 'Reports' && renderReports()}
+        {activeView === 'Overview' && renderDashboard()}
+        {activeView === 'All Rooms' && renderRooms()}
+        {activeView === 'All Bookings' && renderBookings()}
+        {activeView === 'Revenue Report' && renderReports()}
       </main>
     </div>
   )
