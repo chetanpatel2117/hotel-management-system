@@ -2,6 +2,30 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
 
+export const ensureDefaultAdmin = async () => {
+  try {
+    const existingAdmin = await User.findOne({ role: 'admin' });
+    if (existingAdmin) return existingAdmin;
+
+    const adminEmail = process.env.ADMIN_EMAIL || 'admin@patelpalace.com';
+    const adminPassword = process.env.ADMIN_PASSWORD || 'Admin@123';
+    const hashedPassword = await bcrypt.hash(adminPassword, 10);
+
+    const admin = await User.create({
+      name: 'System Administrator',
+      email: adminEmail,
+      password: hashedPassword,
+      role: 'admin',
+      isActive: true,
+    });
+
+    return admin;
+  } catch (error) {
+    console.error('Failed to ensure default admin account:', error.message);
+    return null;
+  }
+};
+
 export const register = async (req, res) => {
   try {
     const { name, email, password, role = 'customer' } = req.body;
@@ -21,7 +45,13 @@ export const register = async (req, res) => {
 export const login = async (req, res) => {
   try {
     const { email, password, role } = req.body;
-    const user = await User.findOne({ email });
+    const normalizedEmail = (email || '').trim().toLowerCase();
+
+    let user = await User.findOne({ email: normalizedEmail });
+    if (!user && role === 'admin') {
+      user = await ensureDefaultAdmin();
+    }
+
     if (!user) return res.status(404).json({ message: 'User not found' });
 
     const isMatch = await bcrypt.compare(password, user.password);
